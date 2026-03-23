@@ -1,0 +1,801 @@
+{
+  "named_endpoints": {
+    "/process_hd": {
+      "parameters": [
+        {
+          "label": "Model",
+          "parameter_name": "vton_img",
+          "parameter_has_default": true,
+          "parameter_default": {
+            "path": "/tmp/gradio/2e0cca23e744c036b3905c4b6167371632942e1c/model_1.png",
+            "url": "https://levihsu-ootdiffusion.hf.space/file=/tmp/gradio/2e0cca23e744c036b3905c4b6167371632942e1c/model_1.png",
+            "size": null,
+            "orig_name": "model_1.png",
+            "mime_type": null,
+            "is_stream": false,
+            "meta": {
+              "_type": "gradio.FileData"
+            }
+          },
+          "type": {
+            "properties": {
+              "path": {
+                "title": "Path",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Size"
+              },
+              "orig_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Orig Name"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Mime Type"
+              },
+              "is_stream": {
+                "default": false,
+                "title": "Is Stream",
+                "type": "boolean"
+              },
+              "meta": {
+                "default": {
+                  "_type": "gradio.FileData"
+                },
+                "title": "Meta",
+                "type": "object"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "title": "FileData",
+            "type": "object"
+          },
+          "python_type": {
+            "type": "filepath",
+            "description": ""
+          },
+          "component": "Image",
+          "example_input": {
+            "path": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png",
+            "meta": {
+              "_type": "gradio.FileData"
+            },
+            "orig_name": "bus.png",
+            "url": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png"
+          }
+        },
+        {
+          "label": "Garment",
+          "parameter_name": "garm_img",
+          "parameter_has_default": true,
+          "parameter_default": {
+            "path": "/tmp/gradio/180d4e2a1139071a8685a5edee7ab24bcf1639f5/03244_00.jpg",
+            "url": "https://levihsu-ootdiffusion.hf.space/file=/tmp/gradio/180d4e2a1139071a8685a5edee7ab24bcf1639f5/03244_00.jpg",
+            "size": null,
+            "orig_name": "03244_00.jpg",
+            "mime_type": null,
+            "is_stream": false,
+            "meta": {
+              "_type": "gradio.FileData"
+            }
+          },
+          "type": {
+            "properties": {
+              "path": {
+                "title": "Path",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Size"
+              },
+              "orig_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Orig Name"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Mime Type"
+              },
+              "is_stream": {
+                "default": false,
+                "title": "Is Stream",
+                "type": "boolean"
+              },
+              "meta": {
+                "default": {
+                  "_type": "gradio.FileData"
+                },
+                "title": "Meta",
+                "type": "object"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "title": "FileData",
+            "type": "object"
+          },
+          "python_type": {
+            "type": "filepath",
+            "description": ""
+          },
+          "component": "Image",
+          "example_input": {
+            "path": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png",
+            "meta": {
+              "_type": "gradio.FileData"
+            },
+            "orig_name": "bus.png",
+            "url": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png"
+          }
+        },
+        {
+          "label": "Images",
+          "parameter_name": "n_samples",
+          "parameter_has_default": true,
+          "parameter_default": 1,
+          "type": {
+            "type": "number",
+            "description": "numeric value between 1 and 4"
+          },
+          "python_type": {
+            "type": "float",
+            "description": "numeric value between 1 and 4"
+          },
+          "component": "Slider",
+          "example_input": 1
+        },
+        {
+          "label": "Steps",
+          "parameter_name": "n_steps",
+          "parameter_has_default": true,
+          "parameter_default": 20,
+          "type": {
+            "type": "number",
+            "description": "numeric value between 20 and 40"
+          },
+          "python_type": {
+            "type": "float",
+            "description": "numeric value between 20 and 40"
+          },
+          "component": "Slider",
+          "example_input": 20
+        },
+        {
+          "label": "Guidance scale",
+          "parameter_name": "image_scale",
+          "parameter_has_default": true,
+          "parameter_default": 2.0,
+          "type": {
+            "type": "number",
+            "description": "numeric value between 1.0 and 5.0"
+          },
+          "python_type": {
+            "type": "float",
+            "description": "numeric value between 1.0 and 5.0"
+          },
+          "component": "Slider",
+          "example_input": 1.0
+        },
+        {
+          "label": "Seed",
+          "parameter_name": "seed",
+          "parameter_has_default": true,
+          "parameter_default": -1,
+          "type": {
+            "type": "number",
+            "description": "numeric value between -1 and 2147483647"
+          },
+          "python_type": {
+            "type": "float",
+            "description": "numeric value between -1 and 2147483647"
+          },
+          "component": "Slider",
+          "example_input": -1
+        }
+      ],
+      "returns": [
+        {
+          "label": "Output",
+          "type": {
+            "$defs": {
+              "FileData": {
+                "properties": {
+                  "path": {
+                    "title": "Path",
+                    "type": "string"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Url"
+                  },
+                  "size": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Size"
+                  },
+                  "orig_name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Orig Name"
+                  },
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Mime Type"
+                  },
+                  "is_stream": {
+                    "default": false,
+                    "title": "Is Stream",
+                    "type": "boolean"
+                  },
+                  "meta": {
+                    "default": {
+                      "_type": "gradio.FileData"
+                    },
+                    "title": "Meta",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "title": "FileData",
+                "type": "object"
+              },
+              "GalleryImage": {
+                "properties": {
+                  "image": {
+                    "$ref": "#/$defs/FileData"
+                  },
+                  "caption": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Caption"
+                  }
+                },
+                "required": [
+                  "image"
+                ],
+                "title": "GalleryImage",
+                "type": "object"
+              }
+            },
+            "items": {
+              "$ref": "#/$defs/GalleryImage"
+            },
+            "title": "GalleryData",
+            "type": "array"
+          },
+          "python_type": {
+            "type": "List[Dict(image: filepath, caption: str | None)]",
+            "description": ""
+          },
+          "component": "Gallery"
+        }
+      ]
+    },
+    "/process_dc": {
+      "parameters": [
+        {
+          "label": "Model",
+          "parameter_name": "vton_img",
+          "parameter_has_default": true,
+          "parameter_default": {
+            "path": "/tmp/gradio/aa9673ab8fa122b9c5cdccf326e5f6fc244bc89b/model_8.png",
+            "url": "https://levihsu-ootdiffusion.hf.space/file=/tmp/gradio/aa9673ab8fa122b9c5cdccf326e5f6fc244bc89b/model_8.png",
+            "size": null,
+            "orig_name": "model_8.png",
+            "mime_type": null,
+            "is_stream": false,
+            "meta": {
+              "_type": "gradio.FileData"
+            }
+          },
+          "type": {
+            "properties": {
+              "path": {
+                "title": "Path",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Size"
+              },
+              "orig_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Orig Name"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Mime Type"
+              },
+              "is_stream": {
+                "default": false,
+                "title": "Is Stream",
+                "type": "boolean"
+              },
+              "meta": {
+                "default": {
+                  "_type": "gradio.FileData"
+                },
+                "title": "Meta",
+                "type": "object"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "title": "FileData",
+            "type": "object"
+          },
+          "python_type": {
+            "type": "filepath",
+            "description": ""
+          },
+          "component": "Image",
+          "example_input": {
+            "path": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png",
+            "meta": {
+              "_type": "gradio.FileData"
+            },
+            "orig_name": "bus.png",
+            "url": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png"
+          }
+        },
+        {
+          "label": "Garment",
+          "parameter_name": "garm_img",
+          "parameter_has_default": true,
+          "parameter_default": {
+            "path": "/tmp/gradio/17c62353c027a67af6f4c6e8dccce54fba3e1e43/048554_1.jpg",
+            "url": "https://levihsu-ootdiffusion.hf.space/file=/tmp/gradio/17c62353c027a67af6f4c6e8dccce54fba3e1e43/048554_1.jpg",
+            "size": null,
+            "orig_name": "048554_1.jpg",
+            "mime_type": null,
+            "is_stream": false,
+            "meta": {
+              "_type": "gradio.FileData"
+            }
+          },
+          "type": {
+            "properties": {
+              "path": {
+                "title": "Path",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Size"
+              },
+              "orig_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Orig Name"
+              },
+              "mime_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Mime Type"
+              },
+              "is_stream": {
+                "default": false,
+                "title": "Is Stream",
+                "type": "boolean"
+              },
+              "meta": {
+                "default": {
+                  "_type": "gradio.FileData"
+                },
+                "title": "Meta",
+                "type": "object"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "title": "FileData",
+            "type": "object"
+          },
+          "python_type": {
+            "type": "filepath",
+            "description": ""
+          },
+          "component": "Image",
+          "example_input": {
+            "path": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png",
+            "meta": {
+              "_type": "gradio.FileData"
+            },
+            "orig_name": "bus.png",
+            "url": "https://raw.githubusercontent.com/gradio-app/gradio/main/test/test_files/bus.png"
+          }
+        },
+        {
+          "label": "Garment category (important option!!!)",
+          "parameter_name": "category",
+          "parameter_has_default": true,
+          "parameter_default": "Upper-body",
+          "type": {
+            "type": "string",
+            "enum": [
+              "Upper-body",
+              "Lower-body",
+              "Dress"
+            ]
+          },
+          "python_type": {
+            "type": "Literal['Upper-body', 'Lower-body', 'Dress']",
+            "description": ""
+          },
+          "component": "Dropdown",
+          "example_input": "Upper-body"
+        },
+        {
+          "label": "Images",
+          "parameter_name": "n_samples",
+          "parameter_has_default": true,
+          "parameter_default": 1,
+          "type": {
+            "type": "number",
+            "description": "numeric value between 1 and 4"
+          },
+          "python_type": {
+            "type": "float",
+            "description": "numeric value between 1 and 4"
+          },
+          "component": "Slider",
+          "example_input": 1
+        },
+        {
+          "label": "Steps",
+          "parameter_name": "n_steps",
+          "parameter_has_default": true,
+          "parameter_default": 20,
+          "type": {
+            "type": "number",
+            "description": "numeric value between 20 and 40"
+          },
+          "python_type": {
+            "type": "float",
+            "description": "numeric value between 20 and 40"
+          },
+          "component": "Slider",
+          "example_input": 20
+        },
+        {
+          "label": "Guidance scale",
+          "parameter_name": "image_scale",
+          "parameter_has_default": true,
+          "parameter_default": 2.0,
+          "type": {
+            "type": "number",
+            "description": "numeric value between 1.0 and 5.0"
+          },
+          "python_type": {
+            "type": "float",
+            "description": "numeric value between 1.0 and 5.0"
+          },
+          "component": "Slider",
+          "example_input": 1.0
+        },
+        {
+          "label": "Seed",
+          "parameter_name": "seed",
+          "parameter_has_default": true,
+          "parameter_default": -1,
+          "type": {
+            "type": "number",
+            "description": "numeric value between -1 and 2147483647"
+          },
+          "python_type": {
+            "type": "float",
+            "description": "numeric value between -1 and 2147483647"
+          },
+          "component": "Slider",
+          "example_input": -1
+        }
+      ],
+      "returns": [
+        {
+          "label": "Output",
+          "type": {
+            "$defs": {
+              "FileData": {
+                "properties": {
+                  "path": {
+                    "title": "Path",
+                    "type": "string"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Url"
+                  },
+                  "size": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Size"
+                  },
+                  "orig_name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Orig Name"
+                  },
+                  "mime_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Mime Type"
+                  },
+                  "is_stream": {
+                    "default": false,
+                    "title": "Is Stream",
+                    "type": "boolean"
+                  },
+                  "meta": {
+                    "default": {
+                      "_type": "gradio.FileData"
+                    },
+                    "title": "Meta",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "title": "FileData",
+                "type": "object"
+              },
+              "GalleryImage": {
+                "properties": {
+                  "image": {
+                    "$ref": "#/$defs/FileData"
+                  },
+                  "caption": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Caption"
+                  }
+                },
+                "required": [
+                  "image"
+                ],
+                "title": "GalleryImage",
+                "type": "object"
+              }
+            },
+            "items": {
+              "$ref": "#/$defs/GalleryImage"
+            },
+            "title": "GalleryData",
+            "type": "array"
+          },
+          "python_type": {
+            "type": "List[Dict(image: filepath, caption: str | None)]",
+            "description": ""
+          },
+          "component": "Gallery"
+        }
+      ]
+    }
+  },
+  "unnamed_endpoints": {}
+}

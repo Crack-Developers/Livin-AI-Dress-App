@@ -1,0 +1,27 @@
+# Python virtual environments
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+*.env
+
+# Large files and user data
+livin.mp4
+# results/
+# data/
+
+# Virtual Try-On specific
+virtual_tryon/uploads/
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db

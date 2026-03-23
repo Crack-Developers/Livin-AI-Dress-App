@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Virtual Try-On</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            padding: 2.5rem;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .upload-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .upload-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            display: block;
+        }
+
+        .drop-zone {
+            height: 250px;
+            border: 2px dashed var(--border);
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            background-color: #fafafa;
+        }
+
+        .drop-zone:hover {
+            border-color: var(--primary);
+            background-color: #f5f3ff;
+        }
+
+        .drop-zone.active {
+            border-color: var(--primary);
+            background-color: #f5f3ff;
+            transform: scale(0.98);
+        }
+
+        .drop-zone img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 2;
+        }
+
+        .drop-zone-text {
+            text-align: center;
+            color: var(--text-muted);
+            z-index: 1;
+        }
+
+        .drop-zone-text svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            opacity: 0.6;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        select, input[type="text"] {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: white;
+            border: none;
+            padding: 1.25rem;
+            border-radius: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+            opacity: 0.95;
+        }
+
+        .generate-btn:disabled {
+            background: #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: #f1f5f9;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(99, 102, 241, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-container {
+            display: none;
+            margin-top: 3rem;
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .result-container h2 {
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .result-img-wrapper {
+            background: white;
+            padding: 1rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .result-img-wrapper img {
+            width: 100%;
+            border-radius: 1rem;
+            display: block;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1e293b;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            z-index: 100;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(1rem); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AI Virtual Try-On</h1>
+        <p>Upload a person and a garment to see the magic</p>
+    </header>
+
+    <div class="container">
+        <div class="upload-grid">
+            <div class="upload-section">
+                <span class="upload-label">Person Image</span>
+                <div class="drop-zone" id="person-drop-zone" onclick="document.getElementById('person-file').click()">
+                    <div class="drop-zone-text" id="person-text">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        <p>Click or Drag Image</p>
+                        <span>Person to try on</span>
+                    </div>
+                    <img id="person-preview" src="" alt="Person Preview" style="display:none">
+                    <input type="file" id="person-file" accept="image/*">
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <span class="upload-label">Garment Image</span>
+                <div class="drop-zone" id="cloth-drop-zone" onclick="document.getElementById('cloth-file').click()">
+                    <div class="drop-zone-text" id="cloth-text">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                        <p>Click or Drag Image</p>
+                        <span>Clothes only</span>
+                    </div>
+                    <img id="cloth-preview" src="" alt="Cloth Preview" style="display:none">
+                    <input type="file" id="cloth-file" accept="image/*">
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="form-group">
+                <label for="category">Garment Category</label>
+                <select id="category">
+                    <option value="upper_body">Upper Body (T-shirt, Shirt, Jacket)</option>
+                    <option value="lower_body">Lower Body (Pants, Skirt)</option>
+                    <option value="dresses">Full Body (Dress, Jumpsuit)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="garment_des">Garment Description (Optional)</label>
+                <input type="text" id="garment_des" placeholder="e.g. Blue denim jacket, Floral summer dress">
+            </div>
+            
+            <button id="generate-btn" class="generate-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                Generate Output
+            </button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <h3>Generating your look...</h3>
+            <p>This usually takes 15-30 seconds. Please don't refresh.</p>
+        </div>
+    </div>
+
+    <div class="result-container" id="result-container">
+        <h2>Your Result</h2>
+        <div class="result-img-wrapper">
+            <img id="result-img" src="" alt="Result Image">
+        </div>
+        <div style="margin-top: 2rem;">
+            <button onclick="window.location.reload()" class="generate-btn" style="background: var(--text); box-shadow: none; display: inline-flex; width: auto;">
+                Try Another
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Virtual Try-On Studio</p>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        const personInput = document.getElementById('person-file');
+        const clothInput = document.getElementById('cloth-file');
+        const personPreview = document.getElementById('person-preview');
+        const clothPreview = document.getElementById('cloth-preview');
+        const personText = document.getElementById('person-text');
+        const clothText = document.getElementById('cloth-text');
+        const generateBtn = document.getElementById('generate-btn');
+        const loading = document.getElementById('loading');
+        const resultContainer = document.getElementById('result-container');
+        const resultImg = document.getElementById('result-img');
+
+        function handlePreview(input, preview, text) {
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                        text.style.display = 'none';
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        handlePreview(personInput, personPreview, personText);
+        handlePreview(clothInput, clothPreview, clothText);
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        generateBtn.addEventListener('click', async () => {
+            const personFile = personInput.files[0];
+            const clothFile = clothInput.files[0];
+            const category = document.getElementById('category').value;
+            const garment_des = document.getElementById('garment_des').value;
+
+            if (!personFile || !clothFile) {
+                showToast('Please upload both images');
+                return;
+            }
+
+            // UI State
+            generateBtn.disabled = true;
+            loading.style.display = 'block';
+            resultContainer.style.display = 'none';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+
+            const formData = new FormData();
+            formData.append('person_image', personFile);
+            formData.append('cloth_image', clothFile);
+            formData.append('category', category);
+            formData.append('garment_des', garment_des);
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                resultImg.src = data.image_url;
+                resultContainer.style.display = 'block';
+                showToast('Generation complete!');
+                
+                // Scroll to result
+                setTimeout(() => {
+                    resultContainer.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+
+            } catch (error) {
+                console.error(error);
+                showToast('Error: ' + error.message);
+            } finally {
+                generateBtn.disabled = false;
+                loading.style.display = 'none';
+            }
+        });
+
+        // Drag and Drop
+        function setupDragDrop(zone, input) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                zone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                zone.addEventListener(eventName, () => zone.classList.add('active'), false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                zone.addEventListener(eventName, () => zone.classList.remove('active'), false);
+            });
+
+            zone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                input.files = files;
+                // Trigger change manually
+                const event = new Event('change');
+                input.dispatchEvent(event);
+            }, false);
+        }
+
+        setupDragDrop(document.getElementById('person-drop-zone'), personInput);
+        setupDragDrop(document.getElementById('cloth-drop-zone'), clothInput);
+    </script>
+</body>
+</html>
